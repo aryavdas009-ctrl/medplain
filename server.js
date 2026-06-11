@@ -2,12 +2,17 @@ import express from 'express'
 import cors from 'cors'
 import OpenAI from 'openai'
 import dotenv from 'dotenv'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
 dotenv.config()
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
 const app = express()
-app.use(cors({ origin: 'http://localhost:3000' }))
+app.use(cors())
 app.use(express.json())
+app.use(express.static(path.join(__dirname, 'dist')))
 
 const client = new OpenAI({
   baseURL: 'https://openrouter.ai/api/v1',
@@ -43,6 +48,10 @@ app.post('/api/summarize', async (req, res) => {
     console.error('OpenRouter API error:', err.message)
     res.status(502).json({ error: 'Failed to get summary.' })
   }
+})
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'))
 })
 
 const PORT = process.env.PORT || 3001

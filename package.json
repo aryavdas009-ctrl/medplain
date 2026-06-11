@@ -6,6 +6,7 @@
     "dev": "concurrently \"npm run server\" \"vite\"",
     "server": "node server.js",
     "build": "vite build",
+    "start": "node server.js",
     "preview": "vite preview"
   },
   "dependencies": {
