@@ -1,0 +1,39 @@
+# Default configuration. Override any value with environment variables (see discovery/config.py).
+
+[pipeline]
+max_targets = 12              # top-N disease-associated targets to examine
+min_association_score = 0.05  # Open Targets overall association score cut-off
+max_activities_per_target = 1500
+min_pchembl = 5.0             # pChEMBL >= 5 means <= 10 uM potency
+top_candidates_for_literature = 25
+
+[http]
+timeout_s = 45
+retries = 3
+backoff_s = 1.5
+cache_ttl_hours = 168        # 7 days
+
+# Ranking weights (normalised to sum to 1 at runtime). See discovery/ranking.py for definitions.
+[ranking.weights]
+target_association = 0.30
+potency = 0.25
+evidence_quality = 0.20
+clinical_maturity = 0.15
+drug_likeness = 0.10
+
+# Curated starting conditions for post-surgical fibrosis / tissue regeneration.
+# IDs are EFO/MONDO ontology IDs resolved through Open Targets.
+[[conditions]]
+id = "EFO_0006890"
+name = "fibrosis"
+note = "Broad parent term; closest ontology concept to post-surgical fibrosis (no dedicated EFO/MONDO term exists)."
+
+[[conditions]]
+id = "MONDO_0005348"
+name = "keloid"
+note = "Pathological dermal scarring after surgery/injury; strong genetic-association evidence."
+
+[[conditions]]
+id = "EFO_0000768"
+name = "idiopathic pulmonary fibrosis"
+note = "Best-characterised fibrotic disease with approved antifibrotics (pirfenidone, nintedanib) - useful positive control."

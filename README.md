@@ -2,6 +2,10 @@
 
 Medical research, simply explained. Search PubMed and get plain-English summaries of real research papers — powered by Claude AI.
 
+> **New: [`drug_discovery/`](drug_discovery/README.md)** — FibroDiscover, a Python/Streamlit AI-assisted
+> drug-discovery prioritisation app for post-surgical fibrosis and tissue regeneration
+> (`cd drug_discovery && pip install -r requirements.txt && streamlit run app.py`).
+
 ## Features
 
 - Search PubMed for any medical topic (top 5 results)

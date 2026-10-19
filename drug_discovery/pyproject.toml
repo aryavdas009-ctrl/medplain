@@ -1,0 +1,10 @@
+[project]
+name = "fibrosis-discovery"
+version = "0.1.0"
+description = "Evidence-first, AI-assisted drug-discovery prioritisation for fibrosis and tissue regeneration"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: tests that call live public APIs (deselect with -m 'not network')"]
+addopts = "-m 'not network'"
