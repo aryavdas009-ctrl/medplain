@@ -39,7 +39,7 @@ python scripts/run_pipeline.py --disease EFO_0006890 --targets TGFBR1,LOXL2 --ma
 Tests:
 
 ```bash
-pytest                 # 32 offline unit/integration tests (no network)
+pytest                 # 35 offline unit/integration/UI tests (no network)
 pytest -m network      # live smoke tests against Open Targets, ChEMBL, Europe PMC
 ```
 
